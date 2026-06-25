@@ -64,14 +64,15 @@ function FanHead() {
   );
 }
 
-export default function Fan({ position = [0, 0, 0], rotation = [0, 0, 0] }) {
+export default function Fan({ position = [0, 0, 0], rotation = [0, 0, 0], scale = 1 }) {
   return (
-    <group position={position} rotation={rotation}>
-      <Cylinder position={[0, 0.08, 0]} args={[0.46, 0.54, 0.16, 24]} color="#64748b" metalness={0.2} />
-      <Cylinder position={[0, 0.78, 0]} args={[0.045, 0.06, 1.38, 14]} color="#94a3b8" metalness={0.25} />
-      <Cylinder position={[0, 1.43, 0]} args={[0.12, 0.1, 0.16, 16]} color="#64748b" />
-      <Sphere position={[0, 1.54, 0]} scale={[0.16, 0.16, 0.16]} color="#64748b" />
-      <group position={[0, 1.76, -0.04]} rotation={[0.14, 0, 0]}>
+    <group position={position} rotation={rotation} scale={[scale, scale, scale]}>
+      <Cylinder position={[0, 0.08, -0.18]} args={[0.46, 0.54, 0.16, 24]} color="#64748b" metalness={0.2} />
+      <Cylinder position={[0, 0.78, -0.18]} args={[0.045, 0.06, 1.38, 14]} color="#94a3b8" metalness={0.25} />
+      <Cylinder position={[0, 1.43, -0.18]} args={[0.12, 0.1, 0.16, 16]} color="#64748b" />
+      <Box position={[0, 1.55, -0.04]} scale={[0.12, 0.1, 0.32]} color="#64748b" />
+      <Sphere position={[0, 1.56, 0.08]} scale={[0.15, 0.15, 0.15]} color="#64748b" />
+      <group position={[0, 1.76, 0.1]} rotation={[0.14, 0, 0]}>
         <FanHead />
       </group>
     </group>
