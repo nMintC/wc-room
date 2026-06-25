@@ -1,3 +1,5 @@
+# TECH_SPEC.md
+
 # Technical Specification
 
 ## Stack
@@ -11,14 +13,7 @@ Use:
 - @react-three/drei
 - canvas-confetti
 
-Install:
-
-```bash
-npm create vite@latest dlicom-world-cup-room -- --template react
-cd dlicom-world-cup-room
-npm install three @react-three/fiber @react-three/drei canvas-confetti
-npm run dev
-```
+`canvas-confetti` may remain installed but should not be used in the current visual-only submission.
 
 ## Deployment Target
 
@@ -32,22 +27,70 @@ npm run build
 
 Output directory:
 
-```bash
+```txt
 dist
 ```
 
-Assets should live in:
+## Current Scope
+
+The current submission is visual-only.
+
+Do not implement gameplay, HUD, click interactions, popups, intro modals, ending modals, or confetti for this deadline.
+
+The project should deliver a polished 3D room scene that can be deployed and recorded.
+
+## Asset Paths
+
+Required assets:
 
 ```txt
-public/assets/
+public/models/mascot.glb
+public/assets/tv-screen.jpg
+public/assets/logo.png
 ```
 
-Use public paths such as:
+Runtime paths:
+
+```txt
+/models/mascot.glb
+/assets/tv-screen.jpg
+/assets/logo.png
+```
+
+Optional assets:
+
+```txt
+public/assets/poster.png
+public/assets/sticker.png
+```
+
+Do not use `/assets/mascot.png` for the visible mascot.
+
+## Asset Config
+
+Create or update `src/config/assetConfig.js`.
+
+Recommended config:
 
 ```js
-/assets/logo.png
-/assets/mascot.png
+export const ASSETS = {
+  projectLogo: "/assets/logo.png",
+  projectPoster: "/assets/poster.png",
+  projectSticker: "/assets/sticker.png",
+  tvScreen: "/assets/tv-screen.jpg",
+  mascotModel: "/models/mascot.glb",
+};
 ```
+
+Do not rely on:
+
+```js
+mascot: "/assets/mascot.png";
+```
+
+for the visible room mascot.
+
+If this field exists for backward compatibility, it must not be used to render the mascot in the room.
 
 ## Project Structure
 
@@ -63,8 +106,6 @@ src/
 ├── config/
 │   ├── assetConfig.js
 │   └── gameConfig.js
-├── data/
-│   └── secrets.js
 ├── components/
 │   ├── canvas/
 │   │   ├── Experience.jsx
@@ -75,147 +116,46 @@ src/
 │   │   ├── Floor.jsx
 │   │   ├── Walls.jsx
 │   │   ├── TVArea.jsx
-│   │   ├── DeskArea.jsx
-│   │   ├── VietnameseCorner.jsx
-│   │   └── WallDecor.jsx
+│   │   ├── WallDecor.jsx
+│   │   ├── CenterDetails.jsx
+│   │   └── VietnameseCorner.jsx
 │   ├── objects/
-│   │   ├── ProjectLogoPlane.jsx
-│   │   ├── MascotBillboard.jsx
-│   │   ├── Trophy.jsx
-│   │   ├── Ticket.jsx
-│   │   ├── Flag.jsx
-│   │   ├── Fan.jsx
+│   │   ├── WoodenCabinet.jsx
+│   │   ├── TV.jsx
+│   │   ├── WindowWithCurtains.jsx
+│   │   ├── VietnamFlag.jsx
+│   │   ├── StandingFan.jsx
 │   │   ├── PlasticStool.jsx
-│   │   ├── Monitor.jsx
+│   │   ├── RugMat.jsx
+│   │   ├── Trophy.jsx
+│   │   ├── Football.jsx
+│   │   ├── CupsAndSnacks.jsx
+│   │   ├── ProjectLogoPlane.jsx
+│   │   ├── MascotModel.jsx
 │   │   └── SimpleFurniture.jsx
-│   ├── gameplay/
-│   │   ├── ClickableSecret.jsx
-│   │   └── HoverLabel.jsx
-│   └── ui/
-│       ├── HUD.jsx
-│       ├── IntroModal.jsx
-│       ├── SecretPopup.jsx
-│       ├── HintToast.jsx
-│       ├── EndingModal.jsx
-│       └── LoadingScreen.jsx
-├── hooks/
-│   ├── useGameState.js
-│   └── useCursor.js
-└── utils/
-    ├── confetti.js
-    └── share.js
 ```
 
-## Asset Config
+Existing component files may be refactored instead of renamed if safer.
 
-Create `src/config/assetConfig.js`.
+## Camera and Controls
 
-```js
-export const ASSETS = {
-  projectLogo: "/assets/logo.png",
-  projectPoster: "/assets/poster.png",
-  projectSticker: "/assets/sticker.png",
-  mascot: "/assets/mascot.png",
-};
-```
+Preserve current working controls.
 
-If assets are missing, components should fallback gracefully.
+Required behavior:
 
-Fallback behavior:
+- desktop mouse wheel zoom works
+- mobile pinch zoom works
+- camera does not reveal broken wall/open-side placement
+- user cannot rotate into a broken view
 
-- Logo plane becomes a colored placeholder
-- Mascot billboard becomes a simple primitive mascot or placeholder plane
-- Poster becomes a simple decorative rectangle
-- Sticker becomes a small colored square
-
-## Secrets Data
-
-Create `src/data/secrets.js`.
-
-```js
-export const SECRETS = [
-  {
-    id: "project-logo",
-    label: "Project Logo",
-    icon: "✨",
-    message: "The community is in the room.",
-    hint: "Look for the mark of the project on the wall.",
-  },
-  {
-    id: "mascot",
-    label: "Mascot",
-    icon: "🐾",
-    message: "The MVP was hiding here.",
-    hint: "The mascot is shy and stays near the setup.",
-  },
-  {
-    id: "vietnam-flag",
-    label: "Vietnam Flag",
-    icon: "🇻🇳",
-    message: "Home crowd energy unlocked.",
-    hint: "Red and yellow, watching over the room.",
-  },
-  {
-    id: "trophy",
-    label: "Trophy",
-    icon: "🏆",
-    message: "Every champion starts with a dream.",
-    hint: "Something golden is sitting above the match night.",
-  },
-  {
-    id: "ticket",
-    label: "Final Ticket",
-    icon: "🎫",
-    message: "One seat. One dream. One final.",
-    hint: "The final pass is hidden on the desk.",
-  },
-];
-```
-
-## Game State
-
-Use React state, not Zustand, unless complexity grows.
-
-Required state:
-
-```js
-started;
-foundIds;
-activeSecret;
-hint;
-completed;
-```
-
-Expected actions:
-
-```js
-startGame();
-findSecret(secretId);
-closePopup();
-showHint();
-resetGame();
-```
-
-## 3D Scene Requirements
-
-Use a fixed or semi-fixed isometric camera.
-
-Recommended camera:
-
-```js
-position: [6, 5, 7];
-fov: 35;
-target: [0, 1, 0];
-```
-
-Use OrbitControls carefully:
+Recommended controls:
 
 ```jsx
 <OrbitControls
   enablePan={false}
   enableZoom={true}
   enableRotate={true}
-  minDistance={6}
+  minDistance={5.5}
   maxDistance={10}
   minPolarAngle={Math.PI / 4}
   maxPolarAngle={Math.PI / 2.4}
@@ -224,159 +164,299 @@ Use OrbitControls carefully:
 />
 ```
 
-The camera should not allow the user to break the room composition.
-
 ## Room Dimensions
 
-Use a simple coordinate system:
+The room should stay compact.
+
+Recommended current bounds:
 
 ```txt
-X: left / right
-Y: height
-Z: front / back
+X: around -2.8 to 2.8
+Z: around -2.6 to 2.6
+Y: 0 to 3.2
 ```
 
-Room size:
+The exact dimensions can vary if the existing layout works, but the room should not be expanded.
+
+The room has only:
+
+- back wall
+- left wall
+- open front/right side
+
+## Wall Placement Rules
+
+Do not place wall-mounted objects on the open side.
+
+Wall-mounted objects include:
+
+- TV
+- window
+- curtains
+- Vietnam flag
+- project logo panel
+- poster
+- jersey frames
+- calendar
+- bracket board
+- wall light
+
+For back wall objects:
+
+- place them close to the back wall surface
+- use thin depth
+- they must look attached to the wall
+
+For left wall objects:
+
+- rotate them correctly
+- place them close to the left wall surface
+- they must not float away from the wall
+
+## TV Requirements
+
+The TV should use image texture support.
+
+Expected TV texture:
 
 ```txt
-X: -4 to 4
-Z: -4 to 4
-Y: 0 to 4
+/assets/tv-screen.jpg
 ```
 
-Objects:
+Rules:
 
-- Floor: centered at `[0, 0, 0]`, size `[8, 0.12, 8]`
-- Back wall: position `[0, 2, -4]`, size `[8, 4, 0.12]`
-- Left wall: position `[-4, 2, 0]`, size `[0.12, 4, 8]`
+- apply the texture to the TV screen plane
+- keep the image inside the TV frame
+- preserve aspect ratio as much as possible
+- if texture fails or is missing, fallback to green football pitch placeholder
+- app must not crash if image is missing
 
-## Room Areas
+Fallback TV screen:
 
-### TV Area
+- green screen
+- simple white pitch markings
 
-Position: back center.
+Do not use:
 
-Include:
+- official FIFA graphics
+- real broadcast scoreboards
+- real club logos
+- famous player faces
 
+## Mascot GLB Requirements
+
+Use the GLB model.
+
+Expected path:
+
+```txt
+/models/mascot.glb
+```
+
+Create or maintain:
+
+```txt
+src/components/objects/MascotModel.jsx
+```
+
+Use `useGLTF` from `@react-three/drei`.
+
+Rules:
+
+- render exactly one mascot in the room
+- use the GLB model, not a PNG billboard
+- remove old primitive mascot placeholders
+- remove old mascot billboard/image plane
+- remove any old purple sphere/body/antenna placeholder
+- mascot must sit/stand naturally on the floor
+- mascot must not float
+- mascot must not intersect mat, stool, cabinet, wall, or football
+- mascot should face the room/camera/TV naturally
+- mascot should be larger than a cup but much smaller than the fan
+
+Suggested placement:
+
+```js
+position={[1.15, 0.02, 0.85]}
+rotation={[0, -0.5, 0]}
+scale={0.28}
+```
+
+Adjust based on actual model size and origin.
+
+## Mascot Material / Brightness Requirements
+
+The GLB may appear too dark.
+
+In `MascotModel.jsx`, safely traverse the loaded model and adjust materials if needed.
+
+Recommended safe logic:
+
+```js
+scene.traverse((child) => {
+  if (!child.isMesh) return;
+
+  child.castShadow = true;
+  child.receiveShadow = true;
+
+  const materials = Array.isArray(child.material)
+    ? child.material
+    : [child.material];
+
+  materials.forEach((mat) => {
+    if (!mat) return;
+
+    if ("metalness" in mat) mat.metalness = 0;
+    if ("roughness" in mat) mat.roughness = 0.55;
+
+    if ("color" in mat) {
+      mat.color.set("#b7d8ff");
+    }
+
+    if ("emissive" in mat) {
+      mat.emissive.set("#0b3cff");
+    }
+
+    if ("emissiveIntensity" in mat) {
+      mat.emissiveIntensity = 0.12;
+    }
+
+    mat.needsUpdate = true;
+  });
+});
+```
+
+If this makes the model too blue, reduce emissive intensity or use white material color.
+
+If the GLB already looks good, preserve its material.
+
+Optional: add a small soft point light near the mascot if it still appears too dark.
+
+## Mascot Fallback
+
+If `/models/mascot.glb` fails to load, the app should not crash.
+
+Fallback:
+
+- render a simple primitive mascot
+- sphere body
+- two eyes
+- small arms/legs
+
+Do not fallback to `/assets/mascot.png`.
+
+Do not fallback to a large billboard.
+
+## Scene Objects to Preserve
+
+Do not remove or break:
+
+- compact room footprint
+- beige tiled floor
+- back wall
+- left wall
+- green door
+- window with curtains
+- wall calendar
+- tube/wall light
+- wooden TV cabinet
 - TV frame
-- TV screen with green football field
-- TV cabinet
-- Trophy
-- Snacks
-- Football scarf
+- Vietnam flag
+- jersey frames
+- standing fan
+- central mat/chiếu
+- cups/snacks on mat
+- right-side plastic stool
+- trophy on cabinet
+- football if present
+- project logo panel
 
-### Desk Area
+## World Cup Wall Decoration Rules
 
-Position: right side.
+Use framed wall objects instead of random panels.
 
-Include:
-
-- Desk
-- Monitor with abstract dashboard or bracket graphics
-- Keyboard
-- Mouse
-- PC case
-- Chair
-- Project sticker slot
-- Ticket secret
-
-Important: do not show “DILI FC” on the main monitor.
-
-### Vietnamese Corner
-
-Position: left side.
-
-Include:
-
-- Floor mattress
-- Pillow
-- Plastic stool
-- Standing fan
-- Window with metal bars
-- Wall calendar
-- Helmet
-- Coffee cup or instant noodle cup
-
-### Wall Decor
-
-Include:
+Recommended:
 
 - Vietnam flag
-- Project logo plane
-- Project poster slot
-- Football bracket board
-- Small fan banners
+- project logo frame
+- 2 jersey frames
+- optional project/world-cup poster
 
-## Clickable Secret Component
+Jersey frame rules:
 
-Create a reusable component:
+- frame must be flush with the back wall
+- use only jersey numbers
+- no player names
+- no club logos
+- no official team badges
 
-```jsx
-<ClickableSecret id="trophy">
-  <Trophy />
-</ClickableSecret>
-```
+Recommended colors:
 
-Behavior:
+- number 10: light blue and white
+- number 7: red with green accent
 
-- On hover: set cursor to pointer and apply visual feedback
-- On click: stop event propagation and call `findSecret(id)`
-- If already found: do not trigger again
-- Keep the object visible after found
-- Optionally show a small check mark using Drei `<Html>`
+## Fan Rules
 
-## UI Requirements
+The standing fan must remain fully inside the room.
 
-The UI is normal HTML/CSS overlay above the Canvas.
+Rules:
 
-Required components:
+- base must stay inside floor boundary
+- cage/head must not clip through wall
+- fan must face central mat/chiếu
+- fan must not face the wall
+- no fan part should appear outside the room from allowed camera angles
 
-- LoadingScreen
-- IntroModal
-- HUD
-- HintToast
-- SecretPopup
-- EndingModal
+The fan should include:
 
-HUD should show:
+- round base
+- pole
+- motor hub
+- cage/ring
+- spokes
+- blades
 
-- Project title
-- Found count
-- Checklist
-- Hint button
-- Reset button
+## Object Quality Rules
 
-## Performance Requirements
-
-Keep the scene lightweight.
+Every object must be readable.
 
 Avoid:
 
-- Heavy GLTF models
-- Large textures
-- Many shadow-casting lights
-- Postprocessing
-- Physics
-- Excessive animations
+- random primitive clutter
+- unexplained cubes
+- random spheres
+- floating cups
+- objects overflowing the cabinet
+- detached cabinet drawers
+- wall objects attached to missing walls
+- debug-like floor markers
+- old mascot placeholder overlapping the GLB
+
+## Performance Requirements
+
+Keep scene lightweight.
+
+Avoid:
+
+- additional heavy models
+- postprocessing
+- physics
+- excessive animations
+- excessive object count
 
 Use:
 
-- Primitive geometry
-- Simple materials
-- 1 ambient light
-- 1 directional light
-- 1 or 2 point lights
-- Small optimized PNG assets
+- primitive geometry
+- simple materials
+- one GLB mascot model
+- small image textures
 
-## Accessibility / UX
+## Build Requirement
 
-Add:
+Before considering work complete:
 
-- Clear buttons
-- Readable text
-- Sufficient contrast
-- Pointer cursor on clickable objects
-- Hint button for stuck users
-- Reset button
+```bash
+npm run build
+```
 
-Mobile should be usable, but desktop is the main target.
+must pass.

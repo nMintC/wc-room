@@ -1,208 +1,271 @@
+# PROJECT_BRIEF.md
+
 # Dlicom World Cup 3D Room
 
 ## Project Overview
 
-Dlicom World Cup 3D Room is an interactive low-poly 3D hidden-object website built for a community World Cup contest.
+Dlicom World Cup 3D Room is a low-poly 3D visual web experience for a Dlicom Vietnam World Cup contest.
 
-The experience is a cozy Vietnamese football fan room during World Cup season. Users explore the room, inspect objects, and find a small number of hidden secrets related to Dlicom, football, Vietnam, and the World Cup.
+The project is no longer focused on hidden-object gameplay because the deadline is close. The current goal is to deliver a polished, charming, compact Vietnamese World Cup watch room that can be deployed on Vercel and recorded/submitted as a visual interactive web scene.
 
-This is not a full game with complex mechanics. It should feel like a polished interactive web toy: simple, charming, memorable, and easy to share.
+The experience should feel like a small Vietnamese home room prepared for World Cup night: TV on, snacks on the mat, fan running, football decorations on the wall, Vietnam flag, Dlicom logo, and a 3D mascot model placed naturally inside the room.
 
-## Core Concept
+## Current Direction
 
-A user enters a 3D room that looks like a Vietnamese fan’s bedroom/gaming room during World Cup night.
+The direction has changed from:
+
+- large gaming room
+- hidden-object gameplay
+- 5 secrets
+- mascot PNG billboard
+
+to:
+
+- compact Vietnamese World Cup watch room
+- visual-first 3D room
+- no gameplay for this submission
+- GLB mascot model
+- TV screen image texture
+- polished scene suitable for screenshot/video submission
+
+## Final Submission Goal
+
+The final project should be:
+
+- a Vite + React + React Three Fiber web scene
+- visually polished
+- low-poly / stylized
+- compact and readable
+- deployable on Vercel
+- suitable for recording a short demo video or screenshot
+
+No gameplay is required for the current deadline.
+
+## Visual Concept
+
+A small Vietnamese room where people would gather around a chiếu/rug to watch World Cup.
 
 The room should include:
 
-- Vietnamese room details
-- World Cup football decorations
-- A desk/gaming setup
-- A TV showing a football match
-- A few project branding slots for Dlicom logo, mascot, poster, and stickers
-- 3 to 5 hidden secrets users can find by clicking objects
+- warm yellow/cream walls
+- beige tiled floor
+- back wall and left wall only
+- open front/right viewing side
+- wooden TV cabinet
+- TV showing a football stadium or field image
+- central chiếu/rug with snacks and drinks
+- standing electric fan
+- green door
+- window with curtains
+- wall calendar
+- Vietnam flag
+- football jersey frames
+- trophy on cabinet
+- Dlicom/project logo frame
+- GLB mascot model placed naturally near the mat or stool
 
-The room should feel warm, fun, community-driven, and slightly playful.
+## Current Important Assets
 
-## Visual Direction
+The mascot should use a GLB model.
 
-Style:
+Expected mascot model path:
 
-- Low-poly 3D
-- Cozy isometric room
-- Stylized but clean
-- Warm Vietnamese night vibe
-- Playful World Cup fan cave
-- Not photorealistic
-- Not overly complex
+```txt
+public/models/mascot.glb
+```
 
-The room should look handcrafted with primitive 3D geometry, not imported full 3D models.
+Runtime path:
 
-Use simple shapes:
+```txt
+/models/mascot.glb
+```
 
-- Boxes
-- Planes
-- Cylinders
-- Spheres
-- Rounded boxes if available
-- Simple billboard images for logo and mascot assets
+Do not use `/assets/mascot.png` for the visible room mascot.
 
-## Vietnamese Room Vibe
+The TV can use an image texture.
 
-The room should include recognizable Vietnamese details:
+Expected TV screen image path:
 
-- Beige tiled floor
-- Compact bedroom layout
-- Plastic stool
-- Standing fan
-- Wall fan or electric fan
-- Floor mattress or small bed
-- Window with metal bars
+```txt
+public/assets/tv-screen.jpg
+```
+
+Runtime path:
+
+```txt
+/assets/tv-screen.jpg
+```
+
+If the TV image is missing, fallback to the green football pitch placeholder.
+
+## Room Layout
+
+The room should remain compact.
+
+Recommended room size:
+
+```txt
+Width: around 5.6 to 6.0 units
+Depth: around 5.0 to 5.5 units
+Height: around 3.2 units
+```
+
+The room has only two walls:
+
+- back wall
+- left wall
+
+The front/right side is open for camera viewing.
+
+Do not place wall-mounted objects on the open side.
+
+Anything that is mounted on a wall must be attached only to the back wall or the left wall.
+
+## Core Objects
+
+### Architecture
+
+- Clean beige tiled floor
+- Back wall
+- Left wall
+- Baseboards
+- Green door on left wall
+- Window with curtains on back wall
+- Visible wall light / tube light
+
+### Vietnamese Home Details
+
+- Central chiếu/rug/mat
+- Plastic stool or plastic chair
+- Standing electric fan with cage, spokes, blades, pole, and base
 - Wall calendar
-- Helmet near the desk or door
-- Iced coffee cup
-- Instant noodle cup
-- Snack bags
-- Warm yellow room light
+- Cups/cans
+- Snack pack
+- Plate/bowl with readable snack pieces
 
-These details are important because the room should clearly feel like Vietnam, not a generic gaming room.
+### World Cup Details
 
-## World Cup Vibe
-
-The room should include football and World Cup-inspired details:
-
-- TV showing a green football field
-- Football scarf
-- Match bracket board
-- Red/yellow fan decorations
-- Mini flags
+- TV showing football field/stadium
+- Vietnam flag
+- Football jersey frames
+- Trophy
 - Football
-- Golden trophy
-- Final match ticket
-- Jersey or football poster
+- Red/yellow scarf or small supporter detail
 
-Do not use official FIFA logos, real club logos, real player faces, or copyrighted football branding.
+### Dlicom / Project Details
 
-## Dlicom / Project Branding
+- Project logo frame or wall panel
+- GLB mascot model
+- Optional poster/sticker frame
 
-The project needs reserved places where real Dlicom assets can be added later.
+## Mascot Direction
 
-Important: do not hard-code “DILI FC” on the main monitor.
+Use the GLB model as the mascot.
 
-Instead, create replaceable asset slots:
+Do not render:
 
-- Project logo poster on the wall
-- Project sticker on the PC case or desk
-- Mascot image as a billboard object
-- Optional project banner near the TV cabinet
+- old primitive mascot placeholder
+- old purple sphere/body placeholder
+- old antenna balls
+- old mascot billboard
+- `/assets/mascot.png` as a large floor image
 
-Assets should be loaded from `/public/assets/`.
+Only one mascot should be visible in the room.
 
-Example expected assets:
+The mascot should:
 
-- `/assets/logo.png`
-- `/assets/mascot.png`
-- `/assets/poster.png`
-- `/assets/sticker.png`
+- sit/stand naturally on the floor near the mat or right-side stool
+- not float
+- not intersect furniture
+- be larger than a cup but much smaller than the fan
+- face roughly toward the camera, TV, or room center
+- be bright enough to read as blue/cyan, not black
 
-If the actual assets do not exist yet, use simple placeholder planes or fallback colors.
+If the model is too dark, adjust material brightness, emissive intensity, or add a small local light.
 
-## Gameplay
+## TV Direction
 
-The user must find 3 to 5 hidden secrets.
+The TV screen should use `/assets/tv-screen.jpg` if available.
 
-Recommended final number: 5 secrets.
+The image should show a football stadium or field vibe.
 
-Secrets:
+Rules:
 
-1. Project Logo
-2. Mascot
-3. Vietnam Flag
-4. World Cup Trophy
-5. Final Match Ticket
+- no official FIFA logo
+- no real club logos
+- no famous player faces
+- no broadcast scoreboard
+- no copyrighted branding
 
-Each secret should be visible in the room but not too obvious. This should feel like a simple hidden-object experience, not a hard puzzle.
+Fallback:
 
-When a user hovers over an interactive object:
+If `/assets/tv-screen.jpg` is missing, keep the green football pitch placeholder.
 
-- Cursor changes to pointer
-- Object gets a subtle glow or scale effect
+## Wall Decoration Direction
 
-When a user clicks a correct secret:
+The wall should feel intentional and football-related.
 
-- Mark it as found
-- Show a short popup message
-- Update progress
-- Keep the object visible
-- Optionally show a small check mark near the object
+Use:
 
-When all secrets are found:
+- Vietnam flag
+- 2 jersey frames
+- optional project logo/poster frame
+- optional bracket/poster panel only if it reads clearly
 
-- Trigger confetti
-- Brighten the TV screen
-- Show an ending modal
+Jersey frames:
 
-## Ending Message
+- use number-only jerseys
+- no player names
+- no real club logos
+- no official team badges
 
-Ending modal should say:
+Recommended jersey colors:
 
-FULL TIME!
+- number 10: light blue / white inspired colors
+- number 7: red / green inspired colors
 
-You found all World Cup secrets.
+## Current Scope
 
-DLICOM VIETNAM IS READY
-FOR THE WORLD CUP
+Do not implement gameplay for this submission.
 
-🏆⚽🇻🇳
+Do not implement:
 
-Include buttons:
+- hidden-object gameplay
+- clickable secrets
+- HUD
+- intro modal
+- ending modal
+- confetti
+- hint system
+- state management for found items
 
-- Play Again
-- Copy Share Text
+Focus only on the polished room.
 
-## Share Text
+## Important Visual Rules
 
-The share text can be:
+- Wall objects must be flush with real walls.
+- No object should hang in open air where there is no wall.
+- Cabinet objects must sit on the cabinet surface.
+- Cabinet drawers must be attached to the cabinet body.
+- Fan must stay fully inside the floor boundary.
+- Fan must face the central mat/chiếu.
+- Floor clutter must be meaningful and readable.
+- Do not add random cubes or spheres just to fill space.
+- Use fewer, clearer objects.
+- Keep the room compact.
 
-I found all secrets in Dlicom World Cup 3D Room 🏆⚽🇻🇳
-Dlicom Vietnam is ready for the World Cup!
+## Restrictions
 
-## User Experience Requirements
+Do not use:
 
-The website should include:
-
-- Loading screen
-- Intro modal
-- 3D room scene
-- HUD showing progress
-- Hint button
-- Reset button
-- Secret popup
-- Completion modal
-- Copy share result button
-
-The experience should be desktop-first but usable on mobile.
-
-Add a small note if needed:
-
-Best experienced on desktop.
-
-## Important Constraints
-
-Do not build:
-
-- Full 3D model import pipeline
-- Physics
-- Character movement
-- Complex free camera
-- Multiplayer
-- Inventory system
-- Long quest system
-
-Do build:
-
-- Polished low-poly 3D room
-- 3 to 5 hidden clickable secrets
-- Replaceable logo and mascot slots
-- Clean UI overlay
-- Good hover/click feedback
-- Vercel-friendly static deployment
+- official FIFA logo
+- real football club logos
+- real player names
+- real player faces
+- real alcohol brand logos
+- copyrighted branding
+- heavy 3D models except the provided mascot GLB
+- physics
+- character movement
+- complex camera
+- new gameplay systems

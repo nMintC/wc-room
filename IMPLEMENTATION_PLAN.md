@@ -1,294 +1,359 @@
+# IMPLEMENTATION_PLAN.md
+
 # Implementation Plan
 
 ## Goal
 
-Build a production-ready low-poly 3D hidden-object web experience for the Dlicom World Cup contest.
+Build and finish a polished compact low-poly 3D room scene for the Dlicom World Cup contest.
 
-The website should be deployable on Vercel and should allow project logo and mascot assets to be replaced easily.
+The project should be deployable on Vercel and suitable for screenshot/video submission.
 
-## Final Deliverable
+## Current Direction
+
+The project is now visual-first.
+
+The previous gameplay plan is paused because the contest deadline is close.
+
+Do not continue hidden-object gameplay, HUD, intro modal, ending modal, hint system, or confetti unless explicitly requested later.
+
+Core idea:
+
+A small Vietnamese World Cup watch room where people gather around a chiếu/rug, drink, snack, watch football on TV, and see Dlicom/project identity through logo and mascot.
+
+## Final Deliverable for Current Deadline
 
 A Vite React website with:
 
-- 3D room scene
-- Vietnamese World Cup fan-room vibe
-- 5 hidden secrets
-- Project logo slot
-- Mascot slot
-- Intro modal
-- Loading screen
-- HUD progress
-- Hint system
-- Secret popup
-- Ending modal
-- Confetti completion effect
-- Copy share text button
-- Vercel deployment compatibility
+- compact 3D room scene
+- Vietnamese World Cup watch-room vibe
+- TV cabinet area
+- TV with football/stadium image texture or pitch fallback
+- central mat/rug/chiếu
+- snacks and drinks
+- standing fan
+- green door
+- window with curtains
+- wall calendar
+- Vietnam flag
+- jersey frames
+- trophy on cabinet
+- project logo panel
+- GLB mascot model
+- working camera controls
+- Vercel-compatible build
+
+No gameplay is required for the current submission.
+
+## Current Status Summary
+
+Completed or mostly completed:
+
+- Vite React setup
+- React Three Fiber canvas
+- camera and OrbitControls
+- desktop zoom
+- mobile pinch zoom
+- compact room layout
+- beige tiled floor
+- back wall and left wall
+- TV cabinet
+- TV frame
+- Vietnam flag
+- jersey frames
+- window with curtains
+- green door
+- wall calendar
+- standing fan
+- mat/chiếu
+- food/drink objects
+- right-side plastic stool
+- trophy
+- GLB mascot import started
+
+Known current issues:
+
+- GLB mascot appears too dark/black.
+- Old mascot placeholder object may still overlap with the GLB mascot.
+- `/assets/mascot.png` should not be used anymore.
+- TV screen should support `/assets/tv-screen.jpg`.
+- Final build/deploy needs verification.
 
 ## Phase 1: Project Setup
 
-Tasks:
-
-1. Create Vite React project.
-2. Install dependencies:
-   - three
-   - @react-three/fiber
-   - @react-three/drei
-   - canvas-confetti
-
-3. Create folder structure.
-4. Add global CSS.
-5. Add placeholder assets under `/public/assets/`.
-
-Placeholder assets needed:
-
-```txt
-public/assets/logo.png
-public/assets/mascot.png
-public/assets/poster.png
-public/assets/sticker.png
-```
-
-If actual images are not available, create simple placeholder files or use fallback components.
-
-Acceptance criteria:
-
-- App runs with `npm run dev`.
-- App builds with `npm run build`.
-- Empty Canvas renders without errors.
-
-## Phase 2: Base 3D Scene
-
-Tasks:
-
-1. Add `<Canvas>`.
-2. Add camera.
-3. Add OrbitControls with limited movement.
-4. Add lights.
-5. Add RoomShell:
-   - floor
-   - back wall
-   - left wall
-   - baseboards
-
-6. Add simple tile pattern or tile grid on the floor.
-
-Acceptance criteria:
-
-- A clean 3D room shell is visible.
-- Camera angle looks isometric.
-- User cannot rotate camera into a broken view.
-
-## Phase 3: Main Room Objects
-
-Tasks:
-
-1. Build TVArea.
-2. Build DeskArea.
-3. Build VietnameseCorner.
-4. Build WallDecor.
-
-Required objects:
-
-TV Area:
-
-- TV frame
-- Green football screen
-- TV cabinet
-- Small snacks
-- Football scarf
-
-Desk Area:
-
-- Desk
-- Monitor with abstract dashboard/bracket graphics
-- Keyboard
-- Mouse
-- PC case
-- Chair
-- Desk lamp
-
-Vietnamese Corner:
-
-- Floor mattress
-- Pillow
-- Plastic stool
-- Standing fan
-- Window with metal bars
-- Wall calendar
-- Helmet
-- Coffee cup or noodle cup
-
-Wall Decor:
-
-- Vietnam flag
-- Project logo poster slot
-- Project poster slot
-- Bracket board
-- Small flags/banners
-
-Acceptance criteria:
-
-- Room clearly feels like a Vietnamese World Cup fan room.
-- The scene has enough visual detail to feel complete.
-- No real brands, real football clubs, official FIFA logo, or real player faces.
-
-## Phase 4: Asset Slots
-
-Tasks:
-
-1. Implement `ProjectLogoPlane`.
-2. Implement `ProjectPoster`.
-3. Implement `ProjectSticker`.
-4. Implement `MascotBillboard`.
+Status: completed.
 
 Requirements:
 
-- Assets load from `/public/assets/`.
-- If an asset is missing, use a fallback placeholder.
-- Logo and mascot should be easy to replace without changing layout code.
-- Mascot can be a 2D PNG billboard in 3D space.
+- app runs with `npm run dev`
+- app builds with `npm run build`
 
-Acceptance criteria:
+## Phase 2: Base 3D Scene and Controls
 
-- Replacing `/public/assets/logo.png` changes the wall logo.
-- Replacing `/public/assets/mascot.png` changes the mascot.
-- Missing assets do not crash the app.
+Status: completed.
 
-## Phase 5: Hidden Secrets Gameplay
+Requirements:
 
-Tasks:
+- Canvas renders
+- camera works
+- OrbitControls are limited
+- desktop zoom works
+- mobile pinch zoom works
 
-1. Create `SECRETS` data.
-2. Create `useGameState`.
-3. Create `ClickableSecret`.
-4. Wrap 5 secret objects:
-   - Project Logo
-   - Mascot
-   - Vietnam Flag
-   - Trophy
-   - Final Ticket
+## Phase 3: Compact Vietnamese Watch Room
 
-5. Add hover feedback.
-6. Add click handling.
-7. Add found state.
+Status: mostly completed.
 
-Expected behavior:
+Requirements:
 
-- Hovering a secret shows pointer cursor and subtle glow.
-- Clicking a secret opens popup.
-- Found count increases.
-- Found secret cannot be counted twice.
-- Found secret stays visible.
-- Checklist updates.
+- compact room
+- back wall
+- left wall
+- open front/right side
+- clean beige tiled floor
+- no random floor markers
+- no full computer desk
+- Vietnamese World Cup watch-room vibe
 
-Acceptance criteria:
+## Phase 3.5: Controlled Visual Polish
 
-- User can find all 5 secrets.
-- Progress changes from 0/5 to 5/5.
-- No duplicate scoring bug.
+Status: mostly completed.
 
-## Phase 6: UI Layer
+Completed direction:
 
-Tasks:
+- jersey frames
+- calendar
+- wall light
+- improved food area
+- right-side plastic stool
+- trophy
+- fan placement
+- visual polish
 
-1. Add LoadingScreen.
-2. Add IntroModal.
-3. Add HUD.
-4. Add SecretPopup.
-5. Add HintToast.
-6. Add Reset button.
+Do not add more large scene objects unless required to fix a visual problem.
 
-HUD should include:
+## Phase 4: Final Asset Integration
 
-- Title
-- Progress
-- Checklist
-- Hint button
-- Reset button
+Current active phase.
 
-Intro modal should say:
+### Task 1: Stop using mascot PNG
 
-Welcome to the World Cup Room.
+Remove visible use of:
 
-Find 5 hidden secrets around the room.
-Look carefully. Some items are small.
+```txt
+/assets/mascot.png
+```
 
-Start Exploring
+Do not render:
 
-Acceptance criteria:
+- mascot PNG billboard
+- large flat mascot image
+- old `MascotBillboard`
+- old `MascotPlaceholder`
+- old `PrimitiveMascot`
+- old purple sphere/body placeholder
+- old antenna balls
+- old mascot base/stand
 
-- User understands what to do immediately.
-- UI works above the 3D canvas.
-- Hint button gives a useful hint for an unfound secret.
-- Reset restarts the game.
+Exactly one mascot should be visible:
 
-## Phase 7: Completion / Ending
+```txt
+/models/mascot.glb
+```
 
-Tasks:
+### Task 2: Use GLB mascot model
 
-1. Detect when all 5 secrets are found.
-2. Trigger confetti.
-3. Change TV screen or room lighting slightly.
-4. Show EndingModal.
-5. Add Play Again button.
-6. Add Copy Share Text button.
+Expected file:
 
-Ending text:
+```txt
+public/models/mascot.glb
+```
 
-FULL TIME!
+Runtime path:
 
-You found all World Cup secrets.
+```txt
+/models/mascot.glb
+```
 
-DLICOM VIETNAM IS READY
-FOR THE WORLD CUP
+Create or update:
 
-🏆⚽🇻🇳
+```txt
+src/components/objects/MascotModel.jsx
+```
 
-Share text:
+Requirements:
 
-I found all secrets in Dlicom World Cup 3D Room 🏆⚽🇻🇳
-Dlicom Vietnam is ready for the World Cup!
+- load GLB with `useGLTF`
+- place near mat or right-side stool
+- sit/stand on floor
+- not float
+- not intersect furniture
+- face camera/TV/room center
+- scale naturally
+- expose position/rotation/scale props
 
-Acceptance criteria:
+### Task 3: Fix mascot darkness
 
-- Completion feels rewarding.
-- Confetti triggers once.
-- Share text copies successfully.
-- Play Again resets the experience.
+The GLB currently appears too dark.
 
-## Phase 8: Polish
+Fix by:
 
-Tasks:
+- preserving texture/material if already good
+- adjusting material brightness safely
+- setting metalness to 0
+- reducing roughness moderately
+- adding subtle emissive if needed
+- adding a small local light only if needed
 
-1. Add fan rotation animation.
-2. Add monitor glow.
-3. Add TV glow.
-4. Add subtle floating or idle animation for mascot.
-5. Add hover labels if useful.
-6. Improve mobile layout.
-7. Add “Best experienced on desktop” note if needed.
-8. Optimize assets.
-9. Test Vercel build.
+Do not overexpose the whole room.
 
-Acceptance criteria:
+### Task 4: Remove overlapping old mascot object
 
-- Website feels polished, not like a raw prototype.
-- No major visual bugs on desktop.
-- Basic mobile usability works.
-- Vercel deployment succeeds.
+The old round/purple primitive mascot object must be removed completely.
 
-## Development Rules
+It must not be used as:
 
-Important rules for the coding AI:
+- base
+- stand
+- body
+- shadow
+- support
+- fallback near the GLB
 
-1. Do not import external 3D models unless explicitly requested.
-2. Use primitive geometry first.
-3. Keep the scene lightweight.
-4. Do not hard-code “DILI FC” on the main monitor.
-5. Keep project logo and mascot replaceable via asset files.
-6. Do not use official FIFA logos, real club logos, or real player faces.
-7. Prioritize a complete experience over excessive detail.
-8. Build in milestones and test after each milestone.
-9. Keep components small and understandable.
-10. Ensure `npm run build` passes before considering the task done.
+Final scene should show only the GLB mascot.
+
+### Task 5: TV screen texture
+
+Add or keep TV texture support.
+
+Expected file:
+
+```txt
+public/assets/tv-screen.jpg
+```
+
+Runtime path:
+
+```txt
+/assets/tv-screen.jpg
+```
+
+If present:
+
+- display image on TV screen
+
+If missing:
+
+- fallback to green football pitch placeholder
+
+The app must not crash if image is missing.
+
+### Task 6: Preserve room
+
+Do not break:
+
+- room size
+- floor
+- walls
+- TV/cabinet
+- Vietnam flag
+- jersey frames
+- window
+- door
+- calendar
+- fan
+- mat
+- food
+- stool
+- trophy
+- logo panel
+- camera controls
+
+### Acceptance Criteria
+
+- app builds with `npm run build`
+- desktop zoom still works
+- mobile pinch zoom still works
+- only one mascot is visible
+- mascot uses `/models/mascot.glb`
+- mascot is not black/dark
+- mascot is not overlapping old placeholder
+- TV uses `/assets/tv-screen.jpg` if available
+- TV falls back safely if image is missing
+- room remains compact and polished
+
+## Deprecated / Paused Phases
+
+The following phases are paused for the current deadline:
+
+- hidden-object gameplay
+- clickable secrets
+- HUD
+- intro modal
+- hint system
+- ending modal
+- confetti
+- copy share result
+
+Do not implement these unless explicitly requested later.
+
+## Final QA Checklist
+
+Before handing off:
+
+1. Run:
+
+```bash
+npm run build
+```
+
+2. Verify:
+
+- page loads
+- no console crash
+- GLB mascot appears
+- mascot is not black
+- old mascot placeholder is gone
+- TV still displays screen
+- room layout is not broken
+- desktop zoom works
+- mobile pinch zoom works
+
+3. Prepare for Vercel:
+
+- build command: `npm run build`
+- output directory: `dist`
+
+## Handoff Prompt for Next AI
+
+You are continuing an existing Vite + React + React Three Fiber project called `Dlicom World Cup 3D Room`.
+
+Read `PROJECT_BRIEF.md`, `TECH_SPEC.md`, and `IMPLEMENTATION_PLAN.md` first.
+
+Current project direction:
+This is now a visual-first compact Vietnamese World Cup watch room. Do not implement gameplay. Do not implement HUD, clickable secrets, intro, ending modal, hints, or confetti.
+
+Current task:
+Fix the mascot and final asset integration.
+
+Requirements:
+
+- Remove all visible use of `/assets/mascot.png`.
+- Remove old primitive mascot placeholder and any overlapping sphere/body/antenna/base objects.
+- Load `/models/mascot.glb` as the only visible mascot.
+- Make the GLB mascot readable and not black by safely adjusting materials or adding a small local light.
+- Place the mascot naturally near the mat or right-side stool.
+- Add/keep TV screen texture support for `/assets/tv-screen.jpg`.
+- If TV texture is missing, fallback to green pitch.
+- Preserve room layout and camera controls.
+- Run `npm run build`.
+
+Report:
+
+- changed files
+- how old mascot was removed
+- how GLB mascot is loaded
+- how mascot brightness was fixed
+- where mascot is placed
+- how TV texture fallback works
+- build result
+- zoom test result
