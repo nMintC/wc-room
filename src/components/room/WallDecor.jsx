@@ -1,68 +1,80 @@
+import { Text } from "@react-three/drei";
+import ProjectLogoPlane from "../objects/ProjectLogoPlane.jsx";
 import { Box } from "../objects/SimpleFurniture.jsx";
 
 function VietnamFlag() {
   return (
-    <group position={[-1.05, 2.78, -3.65]}>
-      <Box scale={[1.2, 0.72, 0.035]} color="#dc2626" />
-      <Box position={[0, 0, 0.025]} scale={[0.42, 0.08, 0.025]} color="#facc15" />
-      <Box position={[0, 0, 0.03]} rotation={[0, 0, Math.PI / 2]} scale={[0.42, 0.08, 0.025]} color="#facc15" />
-      <Box position={[0, 0, 0.035]} rotation={[0, 0, Math.PI / 4]} scale={[0.34, 0.07, 0.025]} color="#facc15" />
-      <Box position={[0, 0, 0.04]} rotation={[0, 0, -Math.PI / 4]} scale={[0.34, 0.07, 0.025]} color="#facc15" />
+    <group position={[1.55, 2.54, -2.94]}>
+      <Box scale={[0.78, 0.48, 0.03]} color="#dc2626" />
+      <Text position={[0, -0.015, 0.035]} fontSize={0.31} color="#facc15" anchorX="center" anchorY="middle">
+        {"\u2605"}
+      </Text>
     </group>
   );
 }
 
-function BracketBoard() {
+function JerseyFrame({ position, baseColor, accentColor, number, numberColor = "#111827", striped = false }) {
   return (
-    <group position={[0.65, 3.05, -3.66]}>
-      <Box scale={[1.12, 0.74, 0.04]} color="#f8fafc" roughness={0.62} />
-      {[-0.32, 0.32].map((x) => (
-        <group key={x} position={[x, 0, 0.03]}>
-          <Box position={[0, 0.22, 0]} scale={[0.24, 0.035, 0.02]} color="#2563eb" />
-          <Box position={[0, -0.22, 0]} scale={[0.24, 0.035, 0.02]} color="#dc2626" />
-          <Box position={[0.15, 0, 0]} scale={[0.035, 0.45, 0.02]} color="#334155" />
-        </group>
-      ))}
-      <Box position={[0, 0, 0.03]} scale={[0.24, 0.04, 0.02]} color="#facc15" />
+    <group position={position}>
+      <Box scale={[0.7, 0.68, 0.035]} color="#111827" roughness={0.6} />
+      <Box position={[0, 0, 0.028]} scale={[0.58, 0.56, 0.025]} color="#f8fafc" roughness={0.68} />
+      <Box position={[0, -0.035, 0.055]} scale={[0.4, 0.44, 0.02]} color={baseColor} roughness={0.65} />
+      {striped && (
+        <>
+          <Box position={[-0.12, -0.035, 0.072]} scale={[0.075, 0.4, 0.014]} color={accentColor} />
+          <Box position={[0.12, -0.035, 0.072]} scale={[0.075, 0.4, 0.014]} color={accentColor} />
+        </>
+      )}
+      {!striped && (
+        <Box position={[-0.15, -0.035, 0.072]} scale={[0.09, 0.4, 0.014]} color={accentColor} />
+      )}
+      <Box position={[0, 0.19, 0.074]} scale={[0.18, 0.045, 0.014]} color={accentColor} />
+      <Box position={[0, -0.255, 0.074]} scale={[0.4, 0.035, 0.014]} color={accentColor} />
+      <Text position={[0, -0.045, 0.09]} fontSize={0.23} color={numberColor} anchorX="center" anchorY="middle">
+        {number}
+      </Text>
     </group>
   );
 }
 
-function FanBanners() {
+function TubeLight() {
   return (
-    <group position={[-3.92, 2.82, -0.62]} rotation={[0, Math.PI / 2, 0]}>
-      {[-0.42, -0.14, 0.14, 0.42].map((x, index) => (
-        <Box
-          key={x}
-          position={[x, 0, -0.02]}
-          rotation={[0, 0, index % 2 === 0 ? 0.08 : -0.08]}
-          scale={[0.2, 0.34, 0.025]}
-          color={index % 2 === 0 ? "#dc2626" : "#facc15"}
-        />
-      ))}
-      <Box position={[0, 0.22, -0.03]} scale={[1.08, 0.035, 0.025]} color="#7c2d12" />
+    <group position={[-1.05, 2.92, -2.94]}>
+      <Box position={[0, 0, -0.01]} scale={[1.28, 0.1, 0.035]} color="#7c4a24" roughness={0.72} />
+      <Box
+        position={[0, 0, 0.025]}
+        scale={[1.08, 0.055, 0.035]}
+        color="#fff7ed"
+        emissive="#fed7aa"
+        emissiveIntensity={1.2}
+        roughness={0.35}
+      />
+      <pointLight position={[0, -0.08, 0.35]} intensity={0.55} color="#fed7aa" distance={2.8} />
     </group>
   );
 }
 
-function AssetPlaceholders() {
+function LeftWallDoorAndCalendar() {
   return (
-    <>
-      <group position={[2.58, 3.08, -3.65]}>
-        <Box scale={[0.82, 0.5, 0.035]} color="#e0f2fe" />
-        <Box position={[0, 0, 0.03]} scale={[0.48, 0.18, 0.025]} color="#38bdf8" />
+    <group>
+      <group position={[-3.14, 1.1, -1.7]} rotation={[0, Math.PI / 2, 0]}>
+        <Box scale={[0.82, 2.0, 0.04]} color="#0f766e" roughness={0.75} />
+        <Box position={[0, 0, 0.04]} scale={[0.58, 1.72, 0.035]} color="#14532d" roughness={0.72} />
+        <Box position={[0.22, 0, 0.08]} scale={[0.045, 1.42, 0.03]} color="#334155" />
+        <Box position={[-0.18, 0.02, 0.08]} scale={[0.045, 1.42, 0.03]} color="#334155" />
+        <Box position={[0.16, 0.08, 0.1]} scale={[0.065, 0.065, 0.035]} color="#facc15" metalness={0.25} />
       </group>
-      <group position={[3.91, 2.42, 0.78]} rotation={[0, -Math.PI / 2, 0]}>
-        <Box scale={[0.72, 0.82, 0.035]} color="#fef3c7" />
-        <Box position={[0, 0.18, 0.03]} scale={[0.48, 0.08, 0.025]} color="#f59e0b" />
-        <Box position={[0, -0.08, 0.03]} scale={[0.36, 0.28, 0.025]} color="#fb7185" />
+      <group position={[-3.14, 2.08, 0.5]} rotation={[0, Math.PI / 2, 0]}>
+        <Box scale={[0.66, 0.82, 0.035]} color="#f8fafc" />
+        <Box position={[0, 0.29, 0.03]} scale={[0.66, 0.16, 0.02]} color="#dc2626" />
+        <Box position={[0, 0.43, 0.04]} scale={[0.18, 0.035, 0.018]} color="#7c2d12" />
+        {[-0.2, -0.07, 0.06, 0.19].map((x) =>
+          [-0.02, -0.15, -0.28].map((y) => (
+            <Box key={`${x}-${y}`} position={[x, y, 0.04]} scale={[0.07, 0.055, 0.014]} color="#cbd5e1" />
+          )),
+        )}
       </group>
-      <group position={[1.88, 1.25, -3.02]}>
-        <Box position={[0, 0.24, 0]} scale={[0.3, 0.48, 0.035]} color="#ddd6fe" />
-        <Box position={[0, 0.26, 0.03]} scale={[0.18, 0.28, 0.025]} color="#a78bfa" />
-        <Box position={[0, -0.03, 0]} scale={[0.34, 0.06, 0.16]} color="#7c3aed" />
-      </group>
-    </>
+    </group>
   );
 }
 
@@ -70,9 +82,23 @@ export default function WallDecor() {
   return (
     <group>
       <VietnamFlag />
-      <BracketBoard />
-      <FanBanners />
-      <AssetPlaceholders />
+      <ProjectLogoPlane />
+      <JerseyFrame
+        position={[2.44, 1.96, -2.94]}
+        baseColor="#f8fafc"
+        accentColor="#38bdf8"
+        number="10"
+        striped
+      />
+      <JerseyFrame
+        position={[2.44, 1.19, -2.94]}
+        baseColor="#dc2626"
+        accentColor="#16a34a"
+        number="7"
+        numberColor="#facc15"
+      />
+      <TubeLight />
+      <LeftWallDoorAndCalendar />
     </group>
   );
 }
