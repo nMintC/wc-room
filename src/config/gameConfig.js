@@ -5,8 +5,8 @@ export const CAMERA = {
 };
 
 export const ROOM = {
-  width: 8,
-  depth: 8,
-  height: 4,
+  width: 6.4,
+  depth: 6,
+  height: 3.2,
   wallThickness: 0.12,
 };
